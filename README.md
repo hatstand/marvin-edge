@@ -7,6 +7,7 @@ compose stack:
 | --- | --- | --- |
 | metabeer.co.uk (and www) | `metabeer-web:8000` | [Metabeer/metabeer-v2](https://github.com/Metabeer/metabeer-v2) (`compose/edge.yaml`) |
 | triptych.purplehatstands.com | `triptych-proxy:8000` | [hatstand/triptych](https://github.com/hatstand/triptych) (`compose/edge.yaml`) |
+| srssly.purplehatstands.com | `srssly-relay:8080` | [hatstand/srssly](https://github.com/hatstand/srssly) (`rust/srssly-relay/deploy/compose.yaml`) |
 
 Adding a site takes one block in [`caddy/Caddyfile`](caddy/Caddyfile) (start it with `import clacks`, which
 sends `X-Clacks-Overhead: GNU Terry Pratchett`), plus a row here. The app

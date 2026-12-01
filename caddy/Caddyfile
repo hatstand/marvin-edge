@@ -41,3 +41,18 @@ www.metabeer.co.uk {
 	import clacks
 	redir https://metabeer.co.uk{uri} permanent
 }
+
+# hatstand/srssly, rust/srssly-relay/deploy/compose.yaml: the sync relay. This host is also the
+# app's WebAuthn relying party, so it vouches for the iOS app's passkeys here.
+srssly.purplehatstands.com {
+	import clacks
+	handle /.well-known/apple-app-site-association {
+		header Content-Type application/json
+		respond `{"webcredentials":{"apps":["CZ8XD8GTGZ.com.purplehatstands.srssly"]}}`
+	}
+	handle {
+		reverse_proxy srssly-relay:8080 {
+			lb_try_duration 10s
+		}
+	}
+}

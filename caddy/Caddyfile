@@ -27,6 +27,14 @@ triptych.purplehatstands.com {
 	}
 }
 
+# hatstand/congenial-guide, deploy/compose.yaml: the built app and the stitched 360° clips.
+# The clips are already-compressed video, so no encode here; the app's own Caddy compresses
+# the pages and scripts.
+moto.purplehatstands.com {
+	import clacks
+	reverse_proxy moto-web:8000
+}
+
 # Metabeer/metabeer-v2, compose/edge.yaml. Two web containers share the alias during a
 # docker-rollout; lb_try_duration holds a request while neither answers.
 metabeer.co.uk {

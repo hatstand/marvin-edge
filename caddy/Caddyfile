@@ -2,6 +2,11 @@
 # network under an alias; Caddy reaches it there. On these sites Caddy trusts no forwarded
 # headers and sets X-Forwarded-For to the visitor's address, which the apps' rate limits use.
 {
+	# Let's Encrypt recommends 384-bit ECDSA leaf keys
+	# (https://letsencrypt.org/2026/12/03/crypto-algorithms). Caddy's default is P-256.
+	# Existing certs keep their P-256 key until they renew; renewal makes a new key.
+	key_type p384
+
 	# The proxy warns "aborting with incomplete response ... context canceled" whenever a
 	# client drops a stream mid-response (every tab that leaves a page with a live-update
 	# stream), so log only its errors.
